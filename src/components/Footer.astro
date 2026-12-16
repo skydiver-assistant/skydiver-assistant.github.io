@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
   <div class="container cols">
     <div>
       <a class="brand" href="/">
-        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <img src="/favicon-48.png" alt="" width="28" height="28" />
         SkyDiver Assistant
       </a>
       <p>A skydiving logbook for Android phones, with a Wear OS altitude recorder.</p>
@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { background: var(--sky-900); color: #9fb3d1; padding: 3.5rem 0 2rem; font-size: 0.95rem; }
+  .footer { background: var(--night); color: #a8a8a8; padding: 3.5rem 0 2rem; font-size: 0.95rem; }
   .cols {
     display: grid;
     grid-template-columns: 2fr repeat(3, 1fr);
@@ -45,7 +45,8 @@ const year = new Date().getFullYear();
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } }
   .brand { display: flex; align-items: center; gap: 0.6rem; color: #fff; font-weight: 700; text-decoration: none; margin-bottom: 0.8rem; }
   h4 { color: #fff; margin: 0 0 0.8rem; font-size: 0.95rem; }
-  .cols a:not(.brand), .cols span { display: block; color: #9fb3d1; text-decoration: none; margin-bottom: 0.4rem; }
+  .cols a:not(.brand), .cols span { display: block; color: #a8a8a8; text-decoration: none; margin-bottom: 0.4rem; }
   .cols a:hover { color: #fff; }
-  .small { border-top: 1px solid #16304f; margin-top: 2.5rem; padding-top: 1.5rem; font-size: 0.85rem; }
+  .brand img { border-radius: 8px; }
+  .small { border-top: 1px solid var(--night-outline); margin-top: 2.5rem; padding-top: 1.5rem; font-size: 0.85rem; }
 </style>

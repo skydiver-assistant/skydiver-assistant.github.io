@@ -1,25 +1,29 @@
 ---
-// Interactive 3D replay of the sample jump, in the spirit of the app's FlyTrackPlayer.
+// Interactive 3D replay of the sample jump, laid out like the app's Flight track screen.
 ---
 <div class="demo" data-track-demo>
-  <div class="hud">
-    <div class="phase" data-phase>Aircraft</div>
+  <div class="panel hud">
+    <div class="hud-top">
+      <span class="phase" data-phase>Aircraft</span>
+      <span class="meta" data-meta>Time 0m 00s</span>
+    </div>
     <dl>
       <div><dt>Altitude</dt><dd data-alt>4000 m</dd></div>
       <div><dt>Descent</dt><dd data-vs>0 km/h</dd></div>
       <div><dt>Ground speed</dt><dd data-gs>0 km/h</dd></div>
-      <div><dt>Time</dt><dd data-time>0:00</dd></div>
     </dl>
   </div>
-  <div class="stage" data-stage aria-label="3D replay of a sample jump. Drag to orbit, scroll or pinch to zoom." role="img">
-    <noscript>The interactive replay needs JavaScript.</noscript>
+  <div class="stage-wrap">
+    <div class="stage" data-stage aria-label="3D replay of a sample jump. Drag to orbit, scroll or pinch to zoom." role="img">
+      <noscript>The interactive replay needs JavaScript.</noscript>
+    </div>
+    <ul class="legend">
+      <li style="color: var(--aircraft)"><span></span>Aircraft</li>
+      <li style="color: var(--freefall)"><span></span>Freefall</li>
+      <li style="color: var(--canopy)"><span></span>Canopy</li>
+    </ul>
   </div>
-  <ul class="legend">
-    <li><span style="background: var(--aircraft)"></span>Aircraft</li>
-    <li><span style="background: var(--freefall)"></span>Freefall</li>
-    <li><span style="background: var(--canopy)"></span>Canopy</li>
-  </ul>
-  <div class="controls">
+  <div class="panel controls">
     <button type="button" class="btn btn--primary" data-play>Play</button>
     <input type="range" min="0" max="1000" value="0" step="1" data-scrub aria-label="Replay position" />
   </div>
@@ -27,52 +31,44 @@
 
 <style>
   .demo {
-    position: relative;
-    background: linear-gradient(180deg, #0d2a52 0%, #18467f 55%, #2b5f99 100%);
-    border-radius: 28px;
-    overflow: hidden;
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
-    border: 1px solid #23497c;
+    background: var(--bg);
+    border-radius: 36px;
+    padding: 1rem;
+    display: grid;
+    gap: 0.8rem;
+    max-width: 980px;
+    margin: 0 auto;
   }
-  .stage { height: clamp(440px, 68vh, 680px); cursor: grab; touch-action: none; }
+  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .hud { padding: 1.1rem 1.6rem; }
+  .hud-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .phase { font-weight: 700; font-size: 1.35rem; color: var(--aircraft); }
+  .meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem 1.5rem; margin: 0.6rem 0 0; }
+  dt { font-size: 0.9rem; color: var(--muted); }
+  dd { margin: 0; font-weight: 600; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+  @media (max-width: 520px) { dd { font-size: 1.1rem; } }
+  .stage-wrap { position: relative; }
+  .stage { height: clamp(380px, 60vh, 620px); cursor: grab; touch-action: none; }
   .stage:active { cursor: grabbing; }
-  .hud {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem 1.6rem;
-    background: rgba(6, 20, 43, 0.75);
-    padding: 0.9rem 1.2rem;
-    color: #fff;
-  }
-  .phase { font-weight: 700; font-size: 1.1rem; min-width: 6.5rem; }
-  dl { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 0; }
-  dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9fb7da; }
-  dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
   .legend {
     position: absolute;
-    right: 1rem;
-    bottom: 5.2rem;
+    top: 0.4rem;
+    right: 0.4rem;
     list-style: none;
     margin: 0;
     padding: 0.6rem 0.9rem;
-    background: rgba(6, 20, 43, 0.6);
-    border-radius: 12px;
-    color: #fff;
-    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 500;
     pointer-events: none;
   }
   .legend li { display: flex; align-items: center; gap: 0.5rem; }
-  .legend span { width: 10px; height: 10px; border-radius: 50%; }
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.2rem;
-    background: rgba(6, 20, 43, 0.75);
-  }
-  .controls .btn { padding: 0.6rem 1.3rem; border: 0; cursor: pointer; font: inherit; font-weight: 600; min-width: 6rem; justify-content: center; }
-  input[type='range'] { flex: 1; accent-color: var(--sky-300); }
+  .legend span { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .controls { display: flex; align-items: center; gap: 1.2rem; padding: 1rem 1.4rem; }
+  .controls .btn { padding: 0.65rem 1.6rem; border: 0; cursor: pointer; font: inherit; font-weight: 600; min-width: 6.5rem; justify-content: center; }
+  input[type='range'] { flex: 1; accent-color: var(--primary); height: 2rem; }
 </style>
 
 <script>

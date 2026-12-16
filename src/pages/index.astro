@@ -4,6 +4,7 @@ import Phone from '../components/Phone.astro';
 import Watch from '../components/Watch.astro';
 import TrackDemo from '../components/TrackDemo.astro';
 import AnalysisChart from '../components/AnalysisChart.astro';
+import Icon from '../components/Icon.astro';
 ---
 <Base
   title="SkyDiver Assistant"
@@ -11,12 +12,9 @@ import AnalysisChart from '../components/AnalysisChart.astro';
 >
   <!-- Hero -->
   <section class="hero">
-    <div class="sky" aria-hidden="true">
-      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
-    </div>
-    <div class="container grid-2 hero-inner">
+    <div class="container grid-2">
       <div>
-        <span class="eyebrow">Android · Wear OS</span>
+        <img class="app-icon" src="/icon-192.png" alt="SkyDiver Assistant app icon" width="96" height="96" />
         <h1>Your skydiving logbook, and a recorder on your wrist.</h1>
         <p class="lead">
           Log every jump in seconds, even without signal at the drop zone. Record the jump with your
@@ -24,11 +22,12 @@ import AnalysisChart from '../components/AnalysisChart.astro';
         </p>
         <div class="cta">
           <span class="btn btn--primary" aria-disabled="true">Coming soon to Google Play</span>
-          <a class="btn btn--ghost" href="#track">See a jump in 3D</a>
+          <a class="btn btn--outline" href="#track">See a jump in 3D</a>
         </div>
+        <p class="platforms">Android 12+ · Wear OS 4+</p>
       </div>
       <div class="hero-devices">
-        <Phone src="/images/screens/dashboard.jpg" alt="The SkyDiver Assistant dashboard: altimeter, jump count, freefall time and the last jump." tilt="left" />
+        <Phone src="/images/screens/dashboard.jpg" alt="The SkyDiver Assistant dashboard: altimeter, jump count, freefall time and the last jump." />
         <div class="hero-watch"><Watch mode="recording" /></div>
       </div>
     </div>
@@ -37,17 +36,17 @@ import AnalysisChart from '../components/AnalysisChart.astro';
   <!-- Feature strip -->
   <section class="strip">
     <div class="container cards">
-      <div class="card"><div class="icon">📖</div><h3>Logbook first</h3><p>Every jump, numbered and searchable, stored on your phone.</p></div>
-      <div class="card"><div class="icon">⌚</div><h3>Record on a watch</h3><p>Leave the phone on the ground and record with Wear OS.</p></div>
-      <div class="card"><div class="icon">🛰️</div><h3>Replay in 3D</h3><p>Aircraft, freefall and canopy over the ground, at true scale.</p></div>
-      <div class="card"><div class="icon">🗂️</div><h3>Your backups</h3><p>A ZIP file you keep, and a cloud copy when you choose.</p></div>
+      <div class="card"><div class="icon"><Icon name="book" /></div><h3>Logbook first</h3><p>Every jump, numbered and searchable, stored on your phone.</p></div>
+      <div class="card"><div class="icon"><Icon name="watch" /></div><h3>Record on a watch</h3><p>Leave the phone on the ground and record with Wear OS.</p></div>
+      <div class="card"><div class="icon"><Icon name="track" /></div><h3>Replay in 3D</h3><p>Aircraft, freefall and canopy over the ground, at true scale.</p></div>
+      <div class="card"><div class="icon"><Icon name="save" /></div><h3>Your backups</h3><p>A ZIP file you keep, and a cloud copy when you choose.</p></div>
     </div>
   </section>
 
   <!-- Logbook -->
   <section class="section" id="logbook">
     <div class="container grid-2">
-      <div class="shot"><Phone src="/images/screens/logbook.jpg" alt="The logbook: jumps with their number, drop zone, date, discipline, height and freefall time." tilt="right" /></div>
+      <div class="shot"><Phone src="/images/screens/logbook.jpg" alt="The logbook: jumps with their number, drop zone, date, discipline, height and freefall time." /></div>
       <div>
         <span class="eyebrow">The main thing</span>
         <h2>A logbook that is always with you</h2>
@@ -57,7 +56,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
           <li>Drop zone, date, discipline, height, freefall time, aircraft, canopy and notes.</li>
           <li>Search by drop zone, date or notes, and filter by discipline.</li>
           <li>Your totals at a glance: jumps and freefall time.</li>
-          <li>Works fully offline: every screen reads and writes the database on your phone.</li>
+          <li>Works fully offline: everything is stored on your phone first.</li>
           <li>A profile with your licence, home drop zone, canopy, units (metres or feet), birth date and blood type.</li>
         </ul>
       </div>
@@ -76,7 +75,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
           <li>Wear the phone on your arm: the recording screen stays in landscape, shows a map that follows you, your height and vertical speed, and ignores every touch.</li>
           <li>Hold the screen for 5 seconds to stop. A session also ends by itself after 20 minutes.</li>
           <li>The barometer is read about 10 times a second and GPS once a second.</li>
-          <li>Recordings wait in a buffer (up to 30). <em>Store records to logbook</em> turns them into jumps, with the height and freefall filled in.</li>
+          <li>Recordings wait until you store them (up to 30). <em>Store records to logbook</em> turns them into jumps, with the height and freefall filled in.</li>
           <li>You have the last word: height and freefall time stay editable. Measured values appear only in the analysis.</li>
         </ul>
       </div>
@@ -84,9 +83,9 @@ import AnalysisChart from '../components/AnalysisChart.astro';
         <ol class="flow">
           <li><b>1</b><span>Set zero on the ground</span></li>
           <li><b>2</b><span>Record before boarding</span></li>
-          <li><b>3</b><span>Jump</span></li>
+          <li class="ff"><b>3</b><span>Jump</span></li>
           <li><b>4</b><span>Hold 5 s after landing</span></li>
-          <li><b>5</b><span>Store records to logbook</span></li>
+          <li class="cp"><b>5</b><span>Store records to logbook</span></li>
         </ol>
       </div>
     </div>
@@ -110,16 +109,15 @@ import AnalysisChart from '../components/AnalysisChart.astro';
           <li>While recording, the watch ignores touches and swipes. Stop with a hardware button or by holding the screen for 5 seconds.</li>
           <li>Back on the ground, tap <em>Import Jump Recordings</em> on the phone. The watch deletes each recording only after the phone has saved it.</li>
         </ul>
-        <p class="small-note">Phone: Android 12 or later. Watch: Wear OS 4 or later.</p>
       </div>
     </div>
   </section>
 
   <!-- Flight track -->
-  <section class="section" id="track">
+  <section class="section section--alt" id="track">
     <div class="container">
       <div class="center">
-        <span class="eyebrow">FlyTrack player</span>
+        <span class="eyebrow">Flight track</span>
         <h2>Replay every jump in 3D</h2>
         <p class="lead">
           A jump with a GPS track opens as a 3D replay: the aircraft run, freefall and canopy flight in their own colours over the ground.
@@ -143,7 +141,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
   </section>
 
   <!-- Analysis -->
-  <section class="section section--alt" id="analysis">
+  <section class="section" id="analysis">
     <div class="container grid-2">
       <div>
         <span class="eyebrow">Jump analysis</span>
@@ -152,7 +150,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
         <ul class="ticks">
           <li>Measured height, opening altitude and maximum descent speed.</li>
           <li>Exit, freefall and opening are found in the pressure data.</li>
-          <li>The raw samples are kept, so future versions can analyse old jumps better.</li>
+          <li>The raw measurements are kept, so future versions can analyse old jumps better.</li>
         </ul>
         <p class="note">
           Values from pressure data are logging estimates. SkyDiver Assistant is not a flight instrument: always use a dedicated skydiving altimeter
@@ -164,7 +162,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
   </section>
 
   <!-- Backups -->
-  <section class="section" id="backup">
+  <section class="section section--alt" id="backup">
     <div class="container">
       <div class="center">
         <span class="eyebrow">Your data, with you</span>
@@ -172,9 +170,9 @@ import AnalysisChart from '../components/AnalysisChart.astro';
         <p class="lead">Your logbook lives on your phone. You choose when it is copied, and where.</p>
       </div>
       <div class="grid-2 backup">
-        <div class="cards cards-2">
+        <div class="cards cards-1">
           <div class="card">
-            <div class="icon">💾</div>
+            <div class="icon"><Icon name="save" /></div>
             <h3>Offline: ZIP backup</h3>
             <p>
               Export your profile, jumps and recordings as one ZIP file, and keep it wherever you like. Importing a backup replaces the logbook on
@@ -183,7 +181,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
             <p class="muted">Moving to a new e-mail? Export, sign in with the new account and import.</p>
           </div>
           <div class="card">
-            <div class="icon">☁️</div>
+            <div class="icon"><Icon name="cloud" /></div>
             <h3>Online: cloud copy</h3>
             <p>
               Swipe down on the dashboard to fetch your logbook from the cloud, or swipe up at the end of the list to upload it.
@@ -191,36 +189,36 @@ import AnalysisChart from '../components/AnalysisChart.astro';
             </p>
           </div>
           <div class="card">
-            <div class="icon">🔐</div>
+            <div class="icon"><Icon name="lock" /></div>
             <h3>Your account</h3>
             <p>Sign in with e-mail and password. Removing the account deletes your profile and jumps from the cloud and the phone.</p>
           </div>
         </div>
-        <div class="shot"><Phone src="/images/screens/backup.jpg" alt="The profile screen: watch connection, ZIP export and import of the logbook, About and Remove Account." tilt="left" /></div>
+        <div class="shot"><Phone src="/images/screens/backup.jpg" alt="The profile screen: watch connection, ZIP export and import of the logbook, About and Remove Account." /></div>
       </div>
     </div>
   </section>
 
   <!-- Under the hood -->
-  <section class="section section--dark">
+  <section class="section">
     <div class="container grid-2">
       <div>
         <span class="eyebrow">Under the hood</span>
         <h2>Built like a modern Android app</h2>
         <p class="lead">
-          Kotlin and Jetpack Compose, MVI with pure reducers, Clean Architecture split across more than 40 Gradle modules,
-          Room on each device, and Firebase only when you ask for it.
+          Kotlin and Jetpack Compose, MVI, Clean Architecture in a multi-module project,
+          a local database on each device, and Firebase only when you ask for it.
         </p>
-        <a class="btn btn--ghost" href="/architecture/">Read about the architecture →</a>
+        <a class="btn btn--outline" href="/architecture/">Read about the architecture →</a>
       </div>
       <div class="tags">
-        {['Kotlin', 'Jetpack Compose', 'Material 3', 'Wear Compose', 'MVI', 'Clean Architecture', 'Hilt', 'Navigation 3', 'Room', 'Coroutines & Flow', 'Firebase Auth', 'Cloud Firestore', 'Wear Data Layer', 'Google Maps', 'Fused Location'].map((t) => <span>{t}</span>)}
+        {['Kotlin', 'Jetpack Compose', 'Material 3', 'Wear OS', 'MVI', 'Clean Architecture', 'Multi-module', 'Offline first', 'Room', 'Firebase'].map((t) => <span>{t}</span>)}
       </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section class="section" id="contact">
+  <section class="section section--alt" id="contact">
     <div class="container contact">
       <div>
         <span class="eyebrow">Contact</span>
@@ -236,46 +234,22 @@ import AnalysisChart from '../components/AnalysisChart.astro';
 </Base>
 
 <style>
-  .hero {
-    position: relative;
-    overflow: hidden;
-    color: #fff;
-    padding: 8.5rem 0 5rem;
-    background:
-      radial-gradient(900px 500px at 85% 10%, rgba(127, 182, 255, 0.35), transparent 60%),
-      linear-gradient(180deg, #06142b 0%, #0d2f5f 55%, #2a6bb5 100%);
-  }
-  .hero h1 { color: #fff; }
-  .hero .lead { color: #c4d6f0; }
-  .hero-inner { position: relative; z-index: 1; }
+  .hero { padding: 7.5rem 0 4.5rem; }
+  .app-icon { border-radius: 26px; box-shadow: var(--shadow); margin-bottom: 1.6rem; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
-  .cta [aria-disabled='true'] { opacity: 0.85; cursor: default; }
+  .cta [aria-disabled='true'] { cursor: default; }
+  .platforms { margin-top: 1.2rem; color: var(--muted); font-size: 0.95rem; }
   .hero-devices { position: relative; display: flex; justify-content: center; }
-  .hero-watch { position: absolute; right: max(0px, calc(50% - 290px)); bottom: -1.5rem; width: 170px; }
+  .hero-watch { position: absolute; right: max(0px, calc(50% - 280px)); bottom: -1.5rem; width: 170px; }
   @media (max-width: 700px) { .hero-watch { width: 120px; right: 0; } }
 
-  .sky .cloud {
-    position: absolute;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    filter: blur(6px);
-    animation: drift 60s linear infinite;
-  }
-  .c1 { width: 420px; height: 90px; top: 22%; left: -10%; }
-  .c2 { width: 280px; height: 60px; top: 70%; left: 30%; animation-duration: 80s !important; }
-  .c3 { width: 360px; height: 70px; top: 45%; left: 60%; animation-duration: 95s !important; }
-  @keyframes drift { from { transform: translateX(-15vw); } to { transform: translateX(25vw); } }
-  @media (prefers-reduced-motion: reduce) { .sky .cloud { animation: none; } }
-
-  .strip { margin-top: -2.5rem; position: relative; z-index: 2; }
-  .strip .card { padding: 1.3rem; }
-  .strip .icon { font-size: 1.3rem; }
+  .strip { margin-top: -1rem; }
+  .strip .card { padding: 1.3rem 1.4rem; }
 
   .shot { display: flex; justify-content: center; }
   .center { text-align: center; max-width: 50rem; margin: 0 auto 2.5rem; }
   .center .lead { margin-inline: auto; }
   .muted { color: var(--muted); font-size: 0.95rem; }
-  .small-note { color: #8ea6c8; font-size: 0.9rem; }
 
   .diagram { display: flex; justify-content: center; }
   .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; width: min(100%, 380px); }
@@ -284,8 +258,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
     align-items: center;
     gap: 1rem;
     background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: var(--radius-sm);
     padding: 0.9rem 1.1rem;
     font-weight: 600;
     position: relative;
@@ -296,7 +269,7 @@ import AnalysisChart from '../components/AnalysisChart.astro';
     left: 2.05rem;
     bottom: -0.85rem;
     height: 0.8rem;
-    border-left: 2px dashed var(--sky-300);
+    border-left: 2px dashed #b8b8b8;
   }
   .flow b {
     width: 2rem;
@@ -304,31 +277,31 @@ import AnalysisChart from '../components/AnalysisChart.astro';
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--sky-500);
+    background: var(--ink);
     color: #fff;
     flex: none;
   }
-  .flow li:nth-child(3) b { background: var(--freefall); box-shadow: 0 0 0 4px rgba(30, 111, 208, 0.2); }
-  .flow li:nth-child(5) b { background: var(--canopy); }
+  .flow li.ff b { background: var(--freefall); }
+  .flow li.cp b { background: var(--canopy); }
 
   .watches { display: flex; justify-content: center; gap: 1rem; }
   .watches :global(svg) { width: min(48%, 220px); }
 
   .track-more { margin-top: 3rem; }
 
-  .backup { align-items: center; }
-  .cards-2 { grid-template-columns: 1fr; }
+  .cards-1 { grid-template-columns: 1fr; }
+  .section--alt .cards-1 .card { background: var(--bg); }
 
   .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .tags span {
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 1rem;
     border-radius: 999px;
-    background: #10294d;
-    border: 1px solid #1f416f;
-    color: #cfe0f8;
-    font-size: 0.92rem;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    color: var(--ink);
+    font-size: 0.95rem;
   }
 
   .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2rem; align-items: center; }
-  .contact-card p { margin-bottom: 0.6rem; }
+  .contact-card p { margin-bottom: 0; }
 </style>

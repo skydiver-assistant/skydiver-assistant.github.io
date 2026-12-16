@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sampleJump, type Phase } from './sampleJump';
 
-const COLORS: Record<Phase, number> = { aircraft: 0x14b0b0, freefall: 0x4c9bff, canopy: 0x45c25a };
+// The app's phase colours (light theme): cyan, primary blue, success green.
+const COLORS: Record<Phase, number> = { aircraft: 0x00737d, freefall: 0x1d6bbe, canopy: 0x2b7a2f };
 const LABEL: Record<Phase, string> = { aircraft: 'Aircraft', freefall: 'Freefall', canopy: 'Canopy' };
 
 export function setup(root: HTMLElement) {
@@ -15,11 +16,12 @@ export function setup(root: HTMLElement) {
     alt: root.querySelector<HTMLElement>('[data-alt]')!,
     vs: root.querySelector<HTMLElement>('[data-vs]')!,
     gs: root.querySelector<HTMLElement>('[data-gs]')!,
-    time: root.querySelector<HTMLElement>('[data-time]')!,
+    meta: root.querySelector<HTMLElement>('[data-meta]')!,
   };
 
   const pts = sampleJump();
   const duration = pts[pts.length - 1].t;
+  const exitHeight = Math.round(pts.find((p) => p.phase === 'freefall')!.h);
   // Scene units are metres, 1:1 on every axis. Three.js: y up, so north goes to -z.
   const v = (p: { x: number; z: number; h: number }) => new THREE.Vector3(p.x, p.h, -p.z);
 
@@ -28,35 +30,23 @@ export function setup(root: HTMLElement) {
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x2b5f99, 9000, 16000);
   const camera = new THREE.PerspectiveCamera(45, 1, 10, 40000);
 
-  scene.add(new THREE.HemisphereLight(0xdfeeff, 0x2d4a2a, 1.4));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.2);
-  sun.position.set(2000, 5000, 1500);
-  scene.add(sun);
+  // Flat, unlit colours, like the app's 2D-drawn track.
+  const flat = (color: number, opacity = 1) =>
+    new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity, side: THREE.DoubleSide });
 
-  // Ground: fields around the drop zone.
-  const groundSize = 9000;
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(groundSize, groundSize),
-    new THREE.MeshLambertMaterial({ color: 0x4f7a3f }),
-  );
+  // Ground: a grey square a few times wider than the track's reach, with white cell lines.
+  const reach = Math.max(...pts.map((p) => Math.max(Math.abs(p.x), Math.abs(p.z))));
+  const groundSize = Math.ceil((reach * 2.4) / 500) * 500;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize), flat(0x8a8a8a));
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
-  const grid = new THREE.GridHelper(groundSize, 45, 0x8fb37a, 0x8fb37a);
+  const grid = new THREE.GridHelper(groundSize, 14, 0xffffff, 0xffffff);
   (grid.material as THREE.Material).transparent = true;
-  (grid.material as THREE.Material).opacity = 0.35;
+  (grid.material as THREE.Material).opacity = 0.85;
   grid.position.y = 1;
   scene.add(grid);
-  // Landing target.
-  const target = new THREE.Mesh(
-    new THREE.RingGeometry(18, 34, 40),
-    new THREE.MeshBasicMaterial({ color: 0xffd34d, side: THREE.DoubleSide }),
-  );
-  target.rotation.x = -Math.PI / 2;
-  target.position.y = 2;
-  scene.add(target);
 
   // The track, one tube per phase.
   const phases: Phase[] = ['aircraft', 'freefall', 'canopy'];
@@ -66,43 +56,37 @@ export function setup(root: HTMLElement) {
     const last = idx[idx.length - 1];
     if (last + 1 < pts.length) idx.push(last + 1);
     const curve = new THREE.CatmullRomCurve3(idx.map((i) => v(pts[i])));
-    const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, idx.length * 2, 16, 8, false),
-      new THREE.MeshLambertMaterial({ color: COLORS[phase], emissive: COLORS[phase], emissiveIntensity: 0.35 }),
-    );
-    scene.add(tube);
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, idx.length * 2, 14, 8, false), flat(COLORS[phase])));
   }
-  // Shadow of the track on the ground.
-  const shadow = new THREE.Line(
+  // Shadow of the track on the ground, and thin lines down from it as in the app.
+  scene.add(new THREE.Line(
     new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(p.x, 3, -p.z))),
-    new THREE.LineBasicMaterial({ color: 0x1d3320, transparent: true, opacity: 0.6 }),
-  );
-  scene.add(shadow);
-  // Drop lines at the exit and the opening.
-  for (const phase of ['freefall', 'canopy'] as Phase[]) {
-    const p = pts.find((q) => q.phase === phase)!;
-    const line = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([v(p), new THREE.Vector3(p.x, 0, -p.z)]),
-      new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 60, gapSize: 40, transparent: true, opacity: 0.5 }),
-    );
-    line.computeLineDistances();
-    scene.add(line);
-  }
+    new THREE.LineBasicMaterial({ color: 0x5f6772, transparent: true, opacity: 0.7 }),
+  ));
+  const drops = pts.filter((_, i) => i % 40 === 0 || i === pts.length - 1);
+  scene.add(new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(drops.flatMap((p) => [v(p), new THREE.Vector3(p.x, 0, -p.z)])),
+    new THREE.LineBasicMaterial({ color: 0xdcdcdc, transparent: true, opacity: 0.9 }),
+  ));
 
-  // The skydiver.
-  const marker = new THREE.Mesh(
-    new THREE.SphereGeometry(48, 24, 16),
-    new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xff5a4e, emissiveIntensity: 0.8 }),
-  );
+  // The skydiver: a dark dot with a ring in the current phase's colour.
+  const marker = new THREE.Group();
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(34, 24, 16), flat(0x1c1c1c));
+  const ringMaterial = flat(COLORS.aircraft);
+  const ring = new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), ringMaterial);
+  ring.renderOrder = -1;
+  (ring.material as THREE.Material).side = THREE.BackSide;
+  marker.add(ring, dot);
   scene.add(marker);
-  const markerDrop = new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
-    new THREE.LineBasicMaterial({ color: 0xff5a4e, transparent: true, opacity: 0.6 }),
-  );
-  scene.add(markerDrop);
 
   // Three-quarter view, as the app opens it: frame the whole track from about 22 degrees above.
-  const box = new THREE.Box3().setFromPoints(pts.map(v));
+  // Frame the track and the whole ground square.
+  const half = groundSize / 2;
+  const box = new THREE.Box3().setFromPoints([
+    ...pts.map(v),
+    new THREE.Vector3(-half, 0, -half),
+    new THREE.Vector3(half, 0, half),
+  ]);
   const centre = box.getCenter(new THREE.Vector3());
   const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -117,7 +101,7 @@ export function setup(root: HTMLElement) {
     // Fit the bounding sphere in the narrower of the two fields of view.
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-    const dist = (radius * 1.08) / Math.sin(Math.min(vFov, hFov) / 2);
+    const dist = (radius * 1.1) / Math.sin(Math.min(vFov, hFov) / 2);
     const yaw = THREE.MathUtils.degToRad(40);
     const pitch = THREE.MathUtils.degToRad(22);
     camera.position.set(
@@ -159,17 +143,14 @@ export function setup(root: HTMLElement) {
   function show(t: number) {
     const p = pointAt(t);
     marker.position.copy(v(p));
-    const pos = markerDrop.geometry.attributes.position as THREE.BufferAttribute;
-    pos.setXYZ(0, p.x, p.h, -p.z);
-    pos.setXYZ(1, p.x, 0, -p.z);
-    pos.needsUpdate = true;
+    ringMaterial.color.setHex(COLORS[p.phase]);
     out.phase.textContent = LABEL[p.phase];
     out.phase.style.color = '#' + COLORS[p.phase].toString(16).padStart(6, '0');
     out.alt.textContent = `${Math.round(p.h)} m`;
     out.vs.textContent = `${Math.round(p.vSpeed * 3.6)} km/h`;
     out.gs.textContent = `${Math.round(p.gSpeed * 3.6)} km/h`;
     const s = Math.round(t);
-    out.time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    out.meta.textContent = `Time ${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s · Exit ${exitHeight} m`;
     scrub.value = String(Math.round((t / duration) * 1000));
   }
 
