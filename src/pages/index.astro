@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
-import Watch from '../components/Watch.astro';
+import WatchShot from '../components/WatchShot.astro';
 import TrackDemo from '../components/TrackDemo.astro';
 import AnalysisChart from '../components/AnalysisChart.astro';
 import Icon from '../components/Icon.astro';
@@ -28,7 +28,7 @@ import Icon from '../components/Icon.astro';
       </div>
       <div class="hero-devices">
         <Phone src="/images/screens/dashboard.jpg" alt="The SkyDiver Assistant dashboard: altimeter, jump count, freefall time and the last jump." />
-        <div class="hero-watch"><Watch mode="recording" /></div>
+        <div class="hero-watch"><WatchShot src="/images/watch/altimeter.png" alt="The watch app's altimeter: 2 m, 1 of 30 stored recordings, and the Start button." /></div>
       </div>
     </div>
   </section>
@@ -71,8 +71,9 @@ import Icon from '../components/Icon.astro';
         <h2>Record the jump with your phone</h2>
         <p class="lead">On a phone with a barometer, the dashboard becomes an altimeter, with a <strong>Record</strong> button next to it.</p>
         <ul class="ticks">
-          <li>Set zero at the drop zone, then tap Record before boarding.</li>
-          <li>Wear the phone on your arm: the recording screen stays in landscape, shows a map that follows you, your height and vertical speed, and ignores every touch.</li>
+          <li>Set zero at the drop zone</li>
+          <li>Wear the phone on your arm or hide it the pocket. The recording screen stays in landscape, shows a map that follows you, your height and vertical speed, and ignores every touch.</li>
+          <li>Tap Record 2 minutes before drop.</li>
           <li>Hold the screen for 5 seconds to stop. A session also ends by itself after 20 minutes.</li>
           <li>The barometer is read about 10 times a second and GPS once a second.</li>
           <li>Recordings wait until you store them (up to 30). <em>Store records to logbook</em> turns them into jumps, with the height and freefall filled in.</li>
@@ -82,7 +83,7 @@ import Icon from '../components/Icon.astro';
       <div class="diagram">
         <ol class="flow">
           <li><b>1</b><span>Set zero on the ground</span></li>
-          <li><b>2</b><span>Record before boarding</span></li>
+          <li><b>2</b><span>Tap Record 2 minutes before drop</span></li>
           <li class="ff"><b>3</b><span>Jump</span></li>
           <li><b>4</b><span>Hold 5 s after landing</span></li>
           <li class="cp"><b>5</b><span>Store records to logbook</span></li>
@@ -95,8 +96,9 @@ import Icon from '../components/Icon.astro';
   <section class="section section--glow" id="watch">
     <div class="container grid-2">
       <div class="watches">
-        <Watch mode="altimeter" />
-        <Watch mode="recording" />
+        <WatchShot src="/images/watch/altimeter.png" alt="Altimeter screen: live height, the number of stored recordings and Start." />
+        <WatchShot src="/images/watch/settings.png" alt="Settings: Set ground level and Units." />
+        <WatchShot src="/images/watch/location.png" alt="Settings: Units in metres and the Location switch, off." />
       </div>
       <div>
         <span class="eyebrow">Wear OS</span>
@@ -290,8 +292,9 @@ import Icon from '../components/Icon.astro';
   .flow li.ff b { background: var(--freefall); }
   .flow li.cp b { background: var(--canopy); }
 
-  .watches { display: flex; justify-content: center; gap: 1rem; }
-  .watches :global(svg) { width: min(48%, 220px); }
+  .watches { display: flex; justify-content: center; gap: clamp(1rem, 2.5vw, 1.8rem); }
+  .watches :global(.watch) { width: min(29%, 190px); }
+  .watches :global(.watch:nth-child(2)) { margin-top: 2.5rem; }
 
   .track-more { margin-top: 3rem; }
 
