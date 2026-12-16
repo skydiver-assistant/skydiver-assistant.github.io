@@ -34,14 +34,14 @@ const isActive = (href: string) =>
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#efefef" />
+    <meta name="theme-color" content="#000000" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container bar">
+    <header class="site-header" data-header>
+      <div class="bar">
         <a class="brand" href="/">
-          <img src="/favicon-48.png" alt="" width="32" height="32" />
-          <span>SkyDiver Assistant</span>
+          <img src="/favicon-48.png" alt="" width="34" height="34" />
+          <span>SkyDiver <em>Assistant</em></span>
         </a>
         <nav aria-label="Main">
           {nav.map((item) => (
@@ -50,54 +50,122 @@ const isActive = (href: string) =>
             </a>
           ))}
         </nav>
+        <a class="cta" href="/#track">3D demo</a>
       </div>
     </header>
     <main>
       <slot />
     </main>
     <Footer />
+    <script>
+      // The bar tightens and darkens once the page is scrolled.
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
   </body>
 </html>
 
 <style>
   .site-header {
     position: fixed;
-    inset: 0 0 auto;
+    inset: 0.9rem 0 auto;
     z-index: 50;
-    backdrop-filter: blur(14px);
-    background: rgba(239, 239, 239, 0.85);
-    border-bottom: 1px solid var(--outline);
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    pointer-events: none;
+    transition: inset 0.25s ease;
   }
   .bar {
+    pointer-events: auto;
+    position: relative;
+    width: min(100%, 1080px);
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    height: 64px;
+    height: 62px;
+    padding: 0 0.6rem 0 0.9rem;
+    border-radius: 999px;
+    background: rgba(28, 28, 28, 0.62);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: height 0.25s ease, background 0.25s ease;
   }
+  /* A hairline border that catches a little of the accent blue in the middle. */
+  .bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(90deg, #3d3d3d, rgba(79, 143, 216, 0.55) 50%, #3d3d3d);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .site-header.scrolled { inset-block-start: 0.5rem; }
+  .site-header.scrolled .bar { height: 54px; background: rgba(20, 20, 20, 0.85); }
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    color: var(--ink);
+    gap: 0.65rem;
+    color: #fff;
     font-weight: 700;
+    font-size: 1.05rem;
     text-decoration: none;
     white-space: nowrap;
+    margin-right: auto;
   }
-  .brand img { border-radius: 9px; }
-  nav { display: flex; gap: 0.3rem; overflow-x: auto; }
+  .brand img { border-radius: 50%; box-shadow: 0 0 0 3px rgba(141, 185, 235, 0.18); }
+  .brand em { font-style: normal; font-weight: 400; color: var(--muted); }
+  nav { display: flex; gap: 0.2rem; overflow-x: auto; scrollbar-width: none; }
   nav a {
+    position: relative;
     color: var(--muted);
     text-decoration: none;
     font-weight: 500;
     font-size: 0.95rem;
     white-space: nowrap;
-    padding: 0.4rem 0.8rem;
+    padding: 0.45rem 0.95rem;
     border-radius: 999px;
+    transition: color 0.15s ease, background 0.15s ease;
   }
-  nav a:hover { color: var(--ink); }
-  nav a[aria-current='page'] { color: var(--on-primary-container); background: var(--primary-container); }
+  nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+  nav a[aria-current='page'] { color: #fff; background: rgba(255, 255, 255, 0.08); }
+  nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+  }
+  .cta {
+    flex: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: filter 0.15s ease;
+  }
+  .cta:hover { filter: brightness(1.1); }
+  @media (max-width: 760px) {
+    .cta { display: none; }
+    .bar { padding-right: 0.4rem; }
+  }
   @media (max-width: 560px) {
     .brand span { display: none; }
+    nav a { padding: 0.45rem 0.7rem; }
   }
 </style>

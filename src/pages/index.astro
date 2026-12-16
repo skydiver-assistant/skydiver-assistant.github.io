@@ -92,7 +92,7 @@ import Icon from '../components/Icon.astro';
   </section>
 
   <!-- Watch -->
-  <section class="section section--dark" id="watch">
+  <section class="section section--glow" id="watch">
     <div class="container grid-2">
       <div class="watches">
         <Watch mode="altimeter" />
@@ -234,8 +234,13 @@ import Icon from '../components/Icon.astro';
 </Base>
 
 <style>
-  .hero { padding: 7.5rem 0 4.5rem; }
-  .app-icon { border-radius: 26px; box-shadow: var(--shadow); margin-bottom: 1.6rem; }
+  .hero {
+    padding: 8.5rem 0 4.5rem;
+    background:
+      radial-gradient(600px 420px at 78% 38%, rgba(79, 143, 216, 0.16), transparent 70%),
+      radial-gradient(500px 300px at 10% 0%, rgba(141, 185, 235, 0.07), transparent 70%);
+  }
+  .app-icon { border-radius: 26px; box-shadow: 0 0 0 1px #262626, 0 18px 40px -16px rgba(79, 143, 216, 0.45); margin-bottom: 1.6rem; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
   .cta [aria-disabled='true'] { cursor: default; }
   .platforms { margin-top: 1.2rem; color: var(--muted); font-size: 0.95rem; }
@@ -257,7 +262,8 @@ import Icon from '../components/Icon.astro';
     display: flex;
     align-items: center;
     gap: 1rem;
-    background: var(--bg);
+    background: var(--surface);
+    border: 1px solid #262626;
     border-radius: var(--radius-sm);
     padding: 0.9rem 1.1rem;
     font-weight: 600;
@@ -269,7 +275,7 @@ import Icon from '../components/Icon.astro';
     left: 2.05rem;
     bottom: -0.85rem;
     height: 0.8rem;
-    border-left: 2px dashed #b8b8b8;
+    border-left: 2px dashed #5a5a5a;
   }
   .flow b {
     width: 2rem;
@@ -277,7 +283,7 @@ import Icon from '../components/Icon.astro';
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--ink);
+    background: var(--surface-highest);
     color: #fff;
     flex: none;
   }
@@ -290,7 +296,6 @@ import Icon from '../components/Icon.astro';
   .track-more { margin-top: 3rem; }
 
   .cards-1 { grid-template-columns: 1fr; }
-  .section--alt .cards-1 .card { background: var(--bg); }
 
   .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .tags span {

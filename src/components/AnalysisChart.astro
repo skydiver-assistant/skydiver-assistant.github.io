@@ -75,13 +75,13 @@ const open = pts.find((p) => p.phase === 'canopy')!;
   .keys i.dash { background: repeating-linear-gradient(90deg, var(--error) 0 4px, transparent 4px 7px); }
   svg { width: 100%; height: auto; margin: 0.6rem 0 1rem; }
   svg text { font-size: 11px; fill: var(--muted); font-family: inherit; }
-  .grid { stroke: var(--line); }
+  .grid { stroke: #2b2b2b; }
   .alt { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
   .speed { fill: none; stroke: var(--error); stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0.85; }
   .label { font-weight: 600; fill: var(--ink); font-size: 12px; }
   .unit { font-weight: 600; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.8rem; margin: 0; }
-  .stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; }
+  .stats div { background: var(--surface-variant); border: 1px solid var(--outline); border-radius: 14px; padding: 0.7rem 0.9rem; }
   dt { font-size: 0.78rem; color: var(--muted); }
   dd { margin: 0; font-weight: 700; font-size: 1.15rem; }
 </style>

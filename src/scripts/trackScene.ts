@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sampleJump, type Phase } from './sampleJump';
 
-// The app's phase colours (light theme): cyan, primary blue, success green.
-const COLORS: Record<Phase, number> = { aircraft: 0x00737d, freefall: 0x1d6bbe, canopy: 0x2b7a2f };
+// The app's phase colours (dark theme): cyan, primary blue, success green.
+const COLORS: Record<Phase, number> = { aircraft: 0x4dd0e1, freefall: 0x4f8fd8, canopy: 0x81c784 };
 const LABEL: Record<Phase, string> = { aircraft: 'Aircraft', freefall: 'Freefall', canopy: 'Canopy' };
 
 export function setup(root: HTMLElement) {
@@ -39,12 +39,12 @@ export function setup(root: HTMLElement) {
   // Ground: a grey square a few times wider than the track's reach, with white cell lines.
   const reach = Math.max(...pts.map((p) => Math.max(Math.abs(p.x), Math.abs(p.z))));
   const groundSize = Math.ceil((reach * 2.4) / 500) * 500;
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize), flat(0x8a8a8a));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize), flat(0x484848));
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
-  const grid = new THREE.GridHelper(groundSize, 14, 0xffffff, 0xffffff);
+  const grid = new THREE.GridHelper(groundSize, 14, 0x9a9a9a, 0x9a9a9a);
   (grid.material as THREE.Material).transparent = true;
-  (grid.material as THREE.Material).opacity = 0.85;
+  (grid.material as THREE.Material).opacity = 0.6;
   grid.position.y = 1;
   scene.add(grid);
 
@@ -61,17 +61,17 @@ export function setup(root: HTMLElement) {
   // Shadow of the track on the ground, and thin lines down from it as in the app.
   scene.add(new THREE.Line(
     new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(p.x, 3, -p.z))),
-    new THREE.LineBasicMaterial({ color: 0x5f6772, transparent: true, opacity: 0.7 }),
+    new THREE.LineBasicMaterial({ color: 0x1c1c1c, transparent: true, opacity: 0.9 }),
   ));
   const drops = pts.filter((_, i) => i % 40 === 0 || i === pts.length - 1);
   scene.add(new THREE.LineSegments(
     new THREE.BufferGeometry().setFromPoints(drops.flatMap((p) => [v(p), new THREE.Vector3(p.x, 0, -p.z)])),
-    new THREE.LineBasicMaterial({ color: 0xdcdcdc, transparent: true, opacity: 0.9 }),
+    new THREE.LineBasicMaterial({ color: 0x5a5a5a, transparent: true, opacity: 0.9 }),
   ));
 
   // The skydiver: a dark dot with a ring in the current phase's colour.
   const marker = new THREE.Group();
-  const dot = new THREE.Mesh(new THREE.SphereGeometry(34, 24, 16), flat(0x1c1c1c));
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(34, 24, 16), flat(0xf2f2f2));
   const ringMaterial = flat(COLORS.aircraft);
   const ring = new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), ringMaterial);
   ring.renderOrder = -1;
