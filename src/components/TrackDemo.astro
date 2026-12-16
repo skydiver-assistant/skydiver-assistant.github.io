@@ -1,0 +1,89 @@
+---
+// Interactive 3D replay of the sample jump, in the spirit of the app's FlyTrackPlayer.
+---
+<div class="demo" data-track-demo>
+  <div class="hud">
+    <div class="phase" data-phase>Aircraft</div>
+    <dl>
+      <div><dt>Altitude</dt><dd data-alt>4000 m</dd></div>
+      <div><dt>Descent</dt><dd data-vs>0 km/h</dd></div>
+      <div><dt>Ground speed</dt><dd data-gs>0 km/h</dd></div>
+      <div><dt>Time</dt><dd data-time>0:00</dd></div>
+    </dl>
+  </div>
+  <div class="stage" data-stage aria-label="3D replay of a sample jump. Drag to orbit, scroll or pinch to zoom." role="img">
+    <noscript>The interactive replay needs JavaScript.</noscript>
+  </div>
+  <ul class="legend">
+    <li><span style="background: var(--aircraft)"></span>Aircraft</li>
+    <li><span style="background: var(--freefall)"></span>Freefall</li>
+    <li><span style="background: var(--canopy)"></span>Canopy</li>
+  </ul>
+  <div class="controls">
+    <button type="button" class="btn btn--primary" data-play>Play</button>
+    <input type="range" min="0" max="1000" value="0" step="1" data-scrub aria-label="Replay position" />
+  </div>
+</div>
+
+<style>
+  .demo {
+    position: relative;
+    background: linear-gradient(180deg, #0d2a52 0%, #18467f 55%, #2b5f99 100%);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+    border: 1px solid #23497c;
+  }
+  .stage { height: clamp(440px, 68vh, 680px); cursor: grab; touch-action: none; }
+  .stage:active { cursor: grabbing; }
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.6rem;
+    background: rgba(6, 20, 43, 0.75);
+    padding: 0.9rem 1.2rem;
+    color: #fff;
+  }
+  .phase { font-weight: 700; font-size: 1.1rem; min-width: 6.5rem; }
+  dl { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 0; }
+  dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9fb7da; }
+  dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .legend {
+    position: absolute;
+    right: 1rem;
+    bottom: 5.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    background: rgba(6, 20, 43, 0.6);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+  .legend li { display: flex; align-items: center; gap: 0.5rem; }
+  .legend span { width: 10px; height: 10px; border-radius: 50%; }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(6, 20, 43, 0.75);
+  }
+  .controls .btn { padding: 0.6rem 1.3rem; border: 0; cursor: pointer; font: inherit; font-weight: 600; min-width: 6rem; justify-content: center; }
+  input[type='range'] { flex: 1; accent-color: var(--sky-300); }
+</style>
+
+<script>
+  // Load three.js and build the scene only when the demo comes near the viewport.
+  document.querySelectorAll<HTMLElement>('[data-track-demo]').forEach((root) => {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        import('../scripts/trackScene').then(({ setup }) => setup(root));
+      }
+    }, { rootMargin: '300px' });
+    io.observe(root);
+  });
+</script>

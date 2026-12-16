@@ -1,0 +1,87 @@
+---
+// Altitude (coloured by phase) and descent speed of the sample jump, drawn at build time.
+import { sampleJump, summary, type Phase } from '../scripts/sampleJump';
+
+const pts = sampleJump();
+const s = summary(pts);
+const W = 640;
+const H = 300;
+const pad = { l: 52, r: 52, t: 18, b: 34 };
+const tMax = pts[pts.length - 1].t;
+const hMax = 4500;
+const vMax = 250; // km/h
+const X = (t: number) => pad.l + (t / tMax) * (W - pad.l - pad.r);
+const Yh = (h: number) => H - pad.b - (h / hMax) * (H - pad.t - pad.b);
+const Yv = (kmh: number) => H - pad.b - (kmh / vMax) * (H - pad.t - pad.b);
+const colour: Record<Phase, string> = { aircraft: 'var(--aircraft)', freefall: 'var(--freefall)', canopy: 'var(--canopy)' };
+
+const segments = (['aircraft', 'freefall', 'canopy'] as Phase[]).map((phase) => {
+  const first = pts.findIndex((p) => p.phase === phase);
+  let last = pts.length - 1;
+  for (let i = first; i < pts.length; i++) if (pts[i].phase !== phase) { last = i; break; }
+  const d = pts.slice(first, last + 1).map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)},${Yh(p.h).toFixed(1)}`).join('');
+  return { phase, d };
+});
+const speedPath = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)},${Yv(p.vSpeed * 3.6).toFixed(1)}`).join('');
+const hTicks = [0, 1000, 2000, 3000, 4000];
+const vTicks = [0, 50, 100, 150, 200];
+const tTicks = Array.from({ length: Math.floor(tMax / 30) + 1 }, (_, i) => i * 30);
+const exit = pts.find((p) => p.phase === 'freefall')!;
+const open = pts.find((p) => p.phase === 'canopy')!;
+---
+<div class="analysis card">
+  <div class="head">
+    <h3>Altitude and descent</h3>
+    <div class="keys">
+      <span><i style="background: var(--aircraft)"></i>Aircraft</span>
+      <span><i style="background: var(--freefall)"></i>Freefall</span>
+      <span><i style="background: var(--canopy)"></i>Canopy</span>
+      <span><i class="dash"></i>Descent speed</span>
+    </div>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Altitude falls from ${s.exitHeight} m at the exit to ${s.openingHeight} m at the opening after ${s.freefallSeconds} s of freefall; descent peaks at ${s.maxDescentKmh} km/h.`}>
+    {hTicks.map((h) => (
+      <g>
+        <line x1={pad.l} x2={W - pad.r} y1={Yh(h)} y2={Yh(h)} class="grid" />
+        <text x={pad.l - 8} y={Yh(h) + 4} text-anchor="end">{h}</text>
+      </g>
+    ))}
+    {vTicks.map((v) => <text x={W - pad.r + 8} y={Yv(v) + 4} class="right">{v}</text>)}
+    {tTicks.map((t) => <text x={X(t)} y={H - pad.b + 20} text-anchor="middle">{t}</text>)}
+    <text x={pad.l - 8} y={pad.t - 4} text-anchor="end" class="unit">m</text>
+    <text x={W - pad.r + 8} y={pad.t - 4} class="unit right">km/h</text>
+    <text x={W - pad.r} y={H - 2} text-anchor="end" class="unit">s</text>
+    <path d={speedPath} class="speed" />
+    {segments.map((seg) => <path d={seg.d} stroke={colour[seg.phase]} class="alt" />)}
+    <circle cx={X(exit.t)} cy={Yh(exit.h)} r="5" fill="var(--freefall)" />
+    <text x={X(exit.t) + 8} y={Yh(exit.h) - 8} class="label">Exit {s.exitHeight} m</text>
+    <circle cx={X(open.t)} cy={Yh(open.h)} r="5" fill="var(--canopy)" />
+    <text x={X(open.t) + 8} y={Yh(open.h) - 8} class="label">Opening {s.openingHeight} m</text>
+  </svg>
+  <dl class="stats">
+    <div><dt>Measured height</dt><dd>{s.exitHeight} m</dd></div>
+    <div><dt>Opening altitude</dt><dd>{s.openingHeight} m</dd></div>
+    <div><dt>Freefall</dt><dd>{s.freefallSeconds} s</dd></div>
+    <div><dt>Max descent</dt><dd>{s.maxDescentKmh} km/h</dd></div>
+  </dl>
+</div>
+
+<style>
+  .analysis { padding: 1.5rem; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; align-items: baseline; }
+  .keys { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.85rem; color: var(--muted); }
+  .keys span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .keys i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+  .keys i.dash { background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px); }
+  svg { width: 100%; height: auto; margin: 0.6rem 0 1rem; }
+  svg text { font-size: 11px; fill: var(--muted); font-family: inherit; }
+  .grid { stroke: var(--line); }
+  .alt { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+  .speed { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0.85; }
+  .label { font-weight: 600; fill: var(--ink); font-size: 12px; }
+  .unit { font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.8rem; margin: 0; }
+  .stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; }
+  dt { font-size: 0.78rem; color: var(--muted); }
+  dd { margin: 0; font-weight: 700; font-size: 1.15rem; }
+</style>

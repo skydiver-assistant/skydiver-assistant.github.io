@@ -1,0 +1,26 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  tilt?: 'left' | 'right' | 'none';
+}
+const { src, alt, tilt = 'none' } = Astro.props;
+---
+<figure class={`phone tilt-${tilt}`}>
+  <img src={src} alt={alt} width="324" height="720" loading="lazy" decoding="async" />
+</figure>
+
+<style>
+  .phone {
+    margin: 0;
+    width: min(100%, 300px);
+    padding: 10px;
+    border-radius: 42px;
+    background: linear-gradient(145deg, #1b2738, #0a111c);
+    box-shadow: 0 40px 70px -30px rgba(6, 20, 43, 0.6), inset 0 0 0 2px #2c3a4f;
+  }
+  .phone img { border-radius: 32px; width: 100%; height: auto; }
+  .tilt-left { transform: perspective(1400px) rotateY(12deg) rotateZ(-2deg); }
+  .tilt-right { transform: perspective(1400px) rotateY(-12deg) rotateZ(2deg); }
+  @media (max-width: 700px) { .tilt-left, .tilt-right { transform: none; } }
+</style>

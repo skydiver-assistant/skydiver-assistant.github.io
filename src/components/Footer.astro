@@ -1,0 +1,51 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container cols">
+    <div>
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        SkyDiver Assistant
+      </a>
+      <p>A skydiving logbook for Android phones, with a Wear OS altitude recorder.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="/#logbook">Logbook</a>
+      <a href="/#recording">Recording</a>
+      <a href="/#track">Flight track</a>
+      <a href="/architecture/">Architecture</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="/legal/privacy/">Privacy policy</a>
+      <a href="/legal/terms/">Terms of use</a>
+      <a href="/legal/delete-account/">Delete your account</a>
+      <a href="/legal/">Legal notice</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <span>Gerapp Jakub Geroń</span>
+      <a href="mailto:j.gerapp@gmail.com">j.gerapp@gmail.com</a>
+    </div>
+  </div>
+  <div class="container small">
+    © {year} Gerapp Jakub Geroń. Android and Wear OS are trademarks of Google LLC.
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--sky-900); color: #9fb3d1; padding: 3.5rem 0 2rem; font-size: 0.95rem; }
+  .cols {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 2rem;
+  }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .brand { display: flex; align-items: center; gap: 0.6rem; color: #fff; font-weight: 700; text-decoration: none; margin-bottom: 0.8rem; }
+  h4 { color: #fff; margin: 0 0 0.8rem; font-size: 0.95rem; }
+  .cols a:not(.brand), .cols span { display: block; color: #9fb3d1; text-decoration: none; margin-bottom: 0.4rem; }
+  .cols a:hover { color: #fff; }
+  .small { border-top: 1px solid #16304f; margin-top: 2.5rem; padding-top: 1.5rem; font-size: 0.85rem; }
+</style>
