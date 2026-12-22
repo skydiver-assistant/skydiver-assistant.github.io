@@ -1,12 +1,13 @@
 ---
 import Legal from '../../layouts/Legal.astro';
 ---
-<Legal title="Privacy policy" updated="16 December 2026" description="How SkyDiver Assistant handles your personal data: what is stored on your devices, what goes to the cloud and your rights under the GDPR.">
+<Legal title="Privacy policy" updated="22 December 2026" description="How SkyDiver Assistant handles your personal data: what is stored on your devices, what goes to the cloud, the ads and your rights under the GDPR.">
   <h2>In short</h2>
   <ul>
     <li>Your logbook is stored on your phone. It is copied to the cloud only when you swipe to upload.</li>
     <li>You need an account (e-mail and password) to use the app.</li>
     <li>You can export everything as a ZIP file, and delete your account and its data from the app at any time.</li>
+    <li>The phone app shows ads from Google AdMob to accounts without PRO. Personalised ads are shown only if you agree, and you can change your choice at any time. The watch app shows no ads.</li>
   </ul>
 
   <h2>1. Who is service owner and data administrator</h2>
@@ -23,8 +24,13 @@ import Legal from '../../layouts/Legal.astro';
     <tbody>
       <tr>
         <td>Account</td>
-        <td>E-mail address, password (handled by Firebase Authentication; we never see or store it), user ID</td>
-        <td>Firebase Authentication; the user ID also on your phone</td>
+        <td>E-mail address, password (handled by Firebase Authentication; we never see or store it), user ID, the time you accepted the terms</td>
+        <td>Firebase Authentication and the cloud; the user ID also on your phone</td>
+      </tr>
+      <tr>
+        <td>Account type and trial</td>
+        <td>Whether your account is free or PRO; the start of your 7-day trial</td>
+        <td>Account type: the cloud and your phone. Trial start: only your phone and your ZIP backups (signed, so it cannot be changed), never the cloud</td>
       </tr>
       <tr>
         <td>Profile</td>
@@ -46,6 +52,11 @@ import Legal from '../../layouts/Legal.astro';
         <td>Ground level, units, the watch's location switch</td>
         <td>Your watch</td>
       </tr>
+      <tr>
+        <td>Advertising (phone app, accounts without PRO)</td>
+        <td>Your device's advertising ID, IP address, device and app information, the ads shown and your interaction with them, your consent choice</td>
+        <td>Collected by Google AdMob from your phone; your consent choice is kept on your phone</td>
+      </tr>
     </tbody>
   </table>
   <p>
@@ -63,6 +74,7 @@ import Legal from '../../layouts/Legal.astro';
     <li>To provide the App, your account, the logbook, recordings and the cloud copy you ask for.</li>
     <li>Blood type: your explicit consent, which you can withdraw by deleting it.</li>
     <li>Location during recording: your consent, given through the system permission, which you can withdraw in the system settings at any time.</li>
+    <li>Ads: they keep the App free of charge. Personalised ads, and storing or reading information on your device for ads where the law requires consent: your consent (see section 4a).</li>
   </ul>
 
   <h2>4. Who receives your data</h2>
@@ -81,15 +93,43 @@ import Legal from '../../layouts/Legal.astro';
       (the Wear OS data link).
     </li>
   </ul>
+  <ul>
+    <li>
+      <strong>Google AdMob</strong> (Google Ireland Ltd. / Google LLC): shows ads in the phone app (see section 4a). See
+      <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use its services</a>
+      and <a href="https://policies.google.com/technologies/ads" rel="noopener">How Google uses cookies and identifiers in advertising</a>.
+      If you agree to personalised ads, Google may share data with the ad technology partners listed in the consent form.
+    </li>
+  </ul>
   <p>
     Google may process data outside the European Economic Area, for example in the United States. Such transfers rely on the
     EU-U.S. Data Privacy Framework and/or the European Commission's Standard Contractual Clauses.
   </p>
+  <h2>4a. Ads and the advertising ID</h2>
+  <ul>
+    <li>
+      Ads are shown only in the phone app and only to accounts without PRO: a short video ad that you choose to watch before a backup
+      export or import, a cloud fetch or upload, or opening a jump's 3D replay (the App asks first), and a banner in the logbook.
+    </li>
+    <li>
+      The first time an ad is needed, the App shows Google's consent form where the law requires it (for example in the European
+      Economic Area, the United Kingdom and Switzerland). If you agree, Google may use your advertising ID and other data to show
+      personalised ads. If you do not, you see only limited or non-personalised ads, and the App works the same.
+    </li>
+    <li>Where the consent form is shown, you can change your choice at any time in the App: <em>Profile → Privacy options (ads)</em>.</li>
+    <li>
+      You can reset or delete your advertising ID in the Android settings (<em>Privacy → Ads</em>, or <em>Google → Ads</em> on
+      older versions).
+    </li>
+    <li>We do not sell your personal data and do not give your logbook, profile or recordings to advertisers.</li>
+  </ul>
+
   <h2>5. How long we keep it</h2>
   <ul>
     <li>Data on your devices stays until you delete it, remove your account or uninstall the App.</li>
     <li>The cloud copy stays until you replace it with another upload or remove your account. Removing the account deletes your profile, jumps and sign-in from the cloud.</li>
     <li>Google may keep backup copies for a limited time under its own retention rules.</li>
+    <li>Your ad consent choice stays on your phone until you change it or uninstall the App. Google keeps advertising data under its own retention rules.</li>
     <li>E-mails to us are kept as long as needed to deal with your request.</li>
   </ul>
 
@@ -101,7 +141,7 @@ import Legal from '../../layouts/Legal.astro';
     <li>have it deleted (see <a href="/legal/delete-account/">Delete your account</a>);</li>
     <li>restrict or object to its processing;</li>
     <li>data portability;</li>
-    <li>withdraw your consent at any time, without affecting earlier processing;</li>
+    <li>withdraw your consent at any time, without affecting earlier processing (for ads: <em>Profile → Privacy options (ads)</em>);</li>
     <li>
       lodge a complaint with a supervisory authority: in Poland the President of the Personal Data Protection Office
       (Prezes Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>).
